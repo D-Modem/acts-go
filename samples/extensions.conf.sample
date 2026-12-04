@@ -1,0 +1,5 @@
+; extensions.conf (or extensions_custom.conf on FreePBX): a number for
+; the ACTS time service. The profile "acts" is in dmodem.conf.
+[from-internal-custom]
+exten => 4774,1,DModem(acts)
+ same => n,Hangup()

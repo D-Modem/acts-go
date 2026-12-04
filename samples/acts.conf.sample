@@ -1,0 +1,37 @@
+; acts.conf - the configuration of acts, the ACTS time client.
+;
+; acts reads this file with -config. The flags on the command line
+; change these values. The values in this file are the defaults.
+
+[client]
+; The modem: a serial port, or the pty of dmodemd.
+device = /dev/ttyDM0
+; The bit/s of the serial port. 0 does not change it.
+speed = 115200
+; The telephone number to dial (NIST in Boulder, Colorado), or a full dial
+; command that starts with AT.
+number = 13034944774
+; The AT command lines before the dial command, with | between them.
+; X3 lets the modem dial with no dial tone (necessary on SIP).
+init = ATZ|ATE0 V1 Q0 X3
+; Dial with ATDP in place of ATDT.
+pulse = no
+; Connect directly to actsd in place of a modem: tcp:HOST:PORT or
+; unix:PATH. Empty uses the modem.
+;connect = unix:/run/actsd/actsd.sock
+; With connect: send a header first, as app_dmodem does.
+header = no
+;rate = 1200
+; Echo the on-time markers, so that the service measures the line delay.
+echo = yes
+; The number of good lines to collect, and the largest number of lines.
+samples = 6
+max_lines = 40
+; Dial again after BUSY, NO ANSWER or NO CARRIER: the number of tries
+; and the seconds between them.
+retries = 0
+retry_delay = 30
+; The seconds to wait for CONNECT.
+connect_timeout = 90
+; A file that keeps the result of each call, for the drift of the clock.
+;record = /var/lib/acts/acts.record

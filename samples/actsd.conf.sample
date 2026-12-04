@@ -1,0 +1,54 @@
+; actsd.conf - the configuration of actsd, the ACTS time server.
+;
+; actsd reads this file with -config. All options are optional. The
+; values in this file are the defaults. Names are not case-sensitive,
+; and - and _ are the same.
+
+[server]
+; actsd -serve: the socket for app_dmodem. A unix socket path,
+; unix:PATH or tcp:HOST:PORT. The same path goes in the "path" of the
+; app_dmodem profile (mode = unix).
+listen = /run/actsd/actsd.sock
+; The mode and the group of the unix socket. Set the group to the
+; group of Asterisk, so that Asterisk can connect.
+socket_mode = 0660
+;socket_group = asterisk
+; Read the header of app_dmodem first (header = yes in the profile).
+header = yes
+; The seconds to wait for the header.
+header_timeout = 10
+; The largest number of calls at the same time. More callers get
+; "ALL LINES ARE BUSY". 0 is no limit.
+max_sessions = 16
+
+[timecode]
+; The lines of text at the start of the call, with | between them.
+title = D-Modem Automated Computer Time Service|Telephone Time Service, ACTS format
+; The label of the time scale in each line. ACTS clients expect UTC(NIST).
+label = UTC(NIST)
+; Send the help text when the caller sends "?".
+help = yes
+; UT1 - UTC in seconds, -0.9 to 0.9, in steps of 0.1. Refer to IERS
+; Bulletin D for the current value.
+dut1 = 0.0
+; The daylight saving time code: us (the rule of the United States) or
+; none (always 00).
+dst = us
+; The leap second flag: auto (from leap_file), 0, 1 or 2.
+leap = auto
+leap_file = /usr/share/zoneinfo/leap-seconds.list
+; The advance of the on-time marker before the line delay is measured,
+; in milliseconds.
+advance = 45
+; The number of consecutive echoes with the same delay (within
+; tolerance) that are necessary to change to the measured advance (#).
+echoes = 4
+; The largest difference between these delays, in milliseconds.
+tolerance = 10
+; The longest time of a call, in seconds.
+max_call = 55
+; The bit/s of a call if app_dmodem does not give DMODEM_RATE.
+rate = 1200
+; Calls at this bit/s or less get the 300 bit/s format (a line each two
+; seconds, without MJD and DUT1).
+slow_rate = 300
