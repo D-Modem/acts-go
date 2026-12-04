@@ -1,0 +1,33 @@
+# /etc/systemd/system/actsd.service - actsd -serve for the mode = unix
+# profiles of app_dmodem (dmodem.conf: path = /run/actsd/actsd.sock,
+# header = yes). Set [server] socket_group = asterisk in actsd.conf, so
+# that Asterisk can connect.
+[Unit]
+Description=actsd: ACTS time service for dial-up callers
+Documentation=https://github.com/D-Modem/acts-go/blob/main/docs/actsd.md
+After=network.target time-sync.target
+Before=asterisk.service
+
+[Service]
+ExecStart=/usr/local/bin/actsd -config /etc/acts/actsd.conf -serve
+RuntimeDirectory=actsd
+RuntimeDirectoryMode=0755
+Restart=on-failure
+DynamicUser=yes
+SupplementaryGroups=asterisk
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=no
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

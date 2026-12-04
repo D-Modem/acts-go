@@ -1,0 +1,21 @@
+; Profiles for dmodem.conf (app_dmodem) that send calls to actsd.
+; Use one of them.
+
+; A: one actsd -serve for all calls (samples/actsd.service.sample).
+; handoff = yes gives the line of the modem itself to actsd, so the echo
+; of the caller is not copied through a socket.
+[acts]
+mode = unix
+path = /run/actsd/actsd.sock
+header = yes
+handoff = yes
+
+; B: one actsd for each call, on the pty of the call.
+[acts-exec]
+mode = exec
+command = exec /usr/local/bin/actsd -config /etc/acts/actsd.conf
+
+; C: the 300 bit/s service on its own number. app_dmodem gives
+; DMODEM_RATE, and calls at 300 bit/s or less get the slow format.
+; Add an init that limits the modem to Bell 103 or V.21, if the modem
+; of the caller does not select it.
