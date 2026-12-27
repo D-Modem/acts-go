@@ -1,3 +1,5 @@
 /actsd
 /acts
 *.tmp
+.site/
+site/
